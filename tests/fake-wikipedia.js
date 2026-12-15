@@ -28,7 +28,7 @@ async function install(page, { delay = 0, fail = false, brokenImages = false, al
       const t = q.get('titles');
       const withPhoto = allPhotos || viewsOf(t) % 2 === 0;
       body = { query: { pages: [{ title: t, description: `Description of ${t}`, extract: `${t} is a made-up article used in tests.`,
-        ...(withPhoto ? { thumbnail: { source: 'https://upload.wikimedia.org/test/photo.png' } } : {}) }] } };
+        ...(withPhoto ? { thumbnail: { source: 'https://upload.wikimedia.org/test/photo.png?' + encodeURIComponent(t) } } : {}) }] } };
     }
     return route.fulfill({ json: body, headers: { 'access-control-allow-origin': '*' } });
   });

@@ -110,6 +110,18 @@ test.describe('design rules', () => {
     expect(await img.evaluate((e) => getComputedStyle(e).filter)).toContain('grayscale(1)');
     await expect(page.locator('.card .fig figcaption').first()).toHaveText(/^Fig\. \d$/);
   });
+  test('wide images (like logos) are shown whole; tall photos fill the frame from the top', async ({ page }) => {
+    const wide = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAB4AAAAKCAAAAACGHLHzAAAAEklEQVR4nGNsYMAHmPDKjlhpAKfSAJRXZzOeAAAAAElFTkSuQmCC', 'base64'), tall = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAoAAAAeCAAAAAAwHtDsAAAAEklEQVR4nGNsYIABJoZRJgVMAMx2ALzQlbbjAAAAAElFTkSuQmCC', 'base64');
+    await install(page, { allPhotos: true });
+    let i = 0;
+    await page.route('https://upload.wikimedia.org/**', (r) => r.fulfill({ body: i++ % 2 ? tall : wide, contentType: 'image/png' }));
+    await page.goto('/'); await ready(page);
+    const imgs = page.locator('.card .fig img');
+    await expect.poll(() => imgs.evaluateAll((els) => els.map((e) => e.complete && e.naturalWidth > 0))).toEqual([true, true]);
+    const fits = await imgs.evaluateAll((els) => els.map((e) => [e.naturalWidth > e.naturalHeight, getComputedStyle(e).objectFit]));
+    expect(fits.map((f) => f[0]).sort()).toEqual([false, true]); // one wide, one tall
+    for (const [isWide, fit] of fits) expect(fit).toBe(isWide ? 'contain' : 'cover');
+  });
   test('only open-source fonts (Tinos, Arimo) are used, served from this site', async ({ page }) => {
     const hosts = new Set();
     page.on('request', (r) => hosts.add(new URL(r.url()).host));

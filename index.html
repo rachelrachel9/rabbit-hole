@@ -57,7 +57,8 @@ h1 small{display:block;font:italic 400 18px var(--serif);letter-spacing:0;text-t
 .slot{flex:1;display:flex;min-height:470px}
 .entry{flex:1;display:flex;flex-direction:column;border:1px solid var(--ink);padding:18px 20px;background:#fff}
 .fig{margin:0 0 12px;border:1px solid var(--ink);height:260px;position:relative;background:#fff;overflow:hidden;display:grid;place-items:center}
-.fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;filter:grayscale(1) contrast(1.05)}
+.fig img{position:absolute;inset:0;width:100%;height:100%;box-sizing:border-box;object-fit:cover;object-position:50% 0;filter:grayscale(1) contrast(1.05)}
+.fig img.wide{object-fit:contain;object-position:50% 50%}
 .fig svg{width:100%;height:100%}
 .fig figcaption{position:absolute;left:8px;bottom:6px;font:italic 13px var(--serif);background:#fff;padding:0 4px}
 .fig.none svg{opacity:.55}
@@ -223,10 +224,12 @@ async function pick(i,avoid){
 const MOON=`<svg viewBox="0 0 300 170" aria-hidden="true"><defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#111" stroke-width="1"/></pattern></defs><circle cx="150" cy="78" r="56" fill="url(#hatch)" stroke="#111" stroke-width="1.5"/><circle cx="130" cy="62" r="12" fill="#fff" stroke="#111"/><circle cx="168" cy="96" r="16" fill="#fff" stroke="#111"/><circle cx="170" cy="54" r="6" fill="#fff" stroke="#111"/></svg>`;
 const NOPHOTO=`<figure class="fig none">${MOON}<figcaption>No photo retrieved</figcaption></figure>`;
 window.NOPHOTO=NOPHOTO;
+// Tall photos fill the frame (top kept); wide images and logos are shown whole.
+window.fitPhoto=(img)=>{const f=img.parentElement;img.classList.toggle('wide',img.naturalWidth/img.naturalHeight>f.clientWidth/f.clientHeight)};
 function card(a,i){
   const isT=i===picks.length-1, n=i+1;
   if(!a) return `<article class="card entry loading${isT?' target':''}"><figure class="fig"></figure><h3>Picking…</h3></article>`;
-  const fig=a.img?`<figure class="fig"><img src="${esc(a.img)}" alt="" loading="lazy" onerror="this.closest('figure').outerHTML=NOPHOTO"><figcaption>Fig. ${n}</figcaption></figure>`:NOPHOTO;
+  const fig=a.img?`<figure class="fig"><img src="${esc(a.img)}" alt="" loading="lazy" onload="fitPhoto(this)" onerror="this.closest('figure').outerHTML=NOPHOTO"><figcaption>Fig. ${n}</figcaption></figure>`:NOPHOTO;
   const blurb=a.desc?`<p class="desc">${esc(a.desc)}</p>`:(a.ext?`<p class="ext">${esc(a.ext)}</p>`:'');
   return `<article class="card entry${isT?' target':''}">
     ${fig}
