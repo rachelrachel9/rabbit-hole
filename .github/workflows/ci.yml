@@ -57,7 +57,7 @@ jobs:
           mkdir _site
           cp index.html 404.html favicon.svg apple-touch-icon.png og.png robots.txt sitemap.xml _site/
           cp -r fonts _site/
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with: { path: _site }
       - id: deployment
