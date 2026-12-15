@@ -1,0 +1,14 @@
+{
+  "name": "rabbit-hole",
+  "private": true,
+  "description": "Rabbit Hole, a wiki racing generator. Static site, no build step.",
+  "scripts": {
+    "serve": "http-server . -p 4173 -s -c-1",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.49.0",
+    "http-server": "^14.1.1"
+  }
+}

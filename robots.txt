@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rachelrachel9.github.io/rabbit-hole/sitemap.xml

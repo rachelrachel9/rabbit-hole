@@ -1,0 +1,11 @@
+node_modules/
+test-results/
+playwright-report/
+.lighthouseci/
+.env*
+
+# design working files, not part of the site
+new-look/
+
+# internal launch notes, kept out of the public repo
+CHECKLIST.md
