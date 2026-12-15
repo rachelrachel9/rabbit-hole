@@ -27,7 +27,7 @@ jobs:
       - name: Validate HTML
         run: npx --yes html-validate@9 index.html 404.html
       - name: Keep secrets out of the repo
-        uses: gitleaks/gitleaks-action@v2
+        uses: gitleaks/gitleaks-action@v3
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
       - name: Install browsers (Chrome, Firefox, Safari engine)
         run: npx playwright install --with-deps chromium firefox webkit
