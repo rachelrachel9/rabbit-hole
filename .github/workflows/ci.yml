@@ -61,7 +61,7 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with: { path: _site }
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
       - name: Smoke-check the live site
         run: |
           sleep 20
